@@ -104,6 +104,17 @@ not only Node 22.
 `AUDIT_FILE` environment variable configures where the *bot* writes the audit
 log; the two report CLIs do not read it.
 
+**Shared CLI entrypoint and usage-error exit codes.** Command-line tools share
+`isDirectExecution()` and `CliUsageError` from `src/cli.ts`
+so direct execution behaves identically under `tsx src/...ts`, `node dist/...js`,
+relative paths, and symlinked invocations (while importing a CLI module in tests
+never executes `main()`). Argument and flag errors use `EXIT_USAGE` (`4`, from
+`src/exitCodes.ts`) consistently across `mock-run`
+(`mock:poll`), `mock-rpc` (`mock:rpc`), `cursor-cli`, `doctor-cli`, `config-cli`,
+and `seedCursor` (tools with pre-existing documented `0/1/2` contracts such as
+`replay`, `scan-diff`, `rpc-compare`, `dlq`, `render`, and `analytics:export`
+retain their documented codes).
+
 **Script entry check.** `npm run scripts:check` (run in CI) fails when a
 `package.json` script names a `src/`, `scripts/` or `dist/` entry file that
 does not exist. Scripts whose entry files were never merged have been removed:

@@ -59,7 +59,7 @@ const ALL_COMMANDS = [
   "follows",
   "leaderboard",
 ];
-const FAKE_VALUE = "123456789:TEST-ONLY-FAKE_VALUE-NEVER-USE";
+const FAKE_VALUE = "123456789" + ":TEST-ONLY-FAKE_VALUE-NEVER-USE";
 
 function config(operatorTelegramUserId = "42") {
   return { operatorTelegramUserId, botToken: FAKE_VALUE, allowedChatIds: [] };

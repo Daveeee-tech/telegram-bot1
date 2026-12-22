@@ -75,6 +75,8 @@ Both services run as a non-root user, matching the production `Dockerfile`, and 
 
 Do not run the mock stack in production.
 
+The build context excludes local state before `COPY . .`: `data/`, `.env` and `.env.*` (except `.env.example`), logs, coverage output, and editor/OS files. The mock stack gets its settings from `docker-compose.mock.yml` and stores state in the `mock-data` volume, not in the image.
+
 ### Image contents
 
 The image never carries credentials or state: `.dockerignore` excludes dotenv

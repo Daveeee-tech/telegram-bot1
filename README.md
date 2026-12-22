@@ -114,6 +114,13 @@ docker run -d \
   mimir-telegram-bot
 ```
 
+`.dockerignore` keeps local state out of the build context: `data/`, `.env` and
+`.env.*` (except `.env.example`), logs, coverage output, and editor/OS files.
+Configuration is supplied at run time with `--env-file .env` (or compose
+environment variables), and state lives in the mounted `data/` volume. The image
+contains `dist/`, the package files and production dependencies needed at
+run time.
+
 The image runs `node dist/index.js` directly (exec-form `CMD`, node as PID 1),
 the same program `npm start` runs, so `docker stop` triggers the graceful
 drain described in [Graceful shutdown](#graceful-shutdown).
